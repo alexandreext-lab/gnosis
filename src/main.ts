@@ -325,11 +325,13 @@ ipcMain.handle('list-reviews', async () => {
 });
 
 ipcMain.handle('load-review', async (_event, id: string) => {
+  if (!/^\d+$/.test(id)) throw new Error('Invalid review ID');
   const filePath = path.join(getReviewsDir(), `${id}.json`);
   return JSON.parse(fs.readFileSync(filePath, 'utf-8')) as ReviewGuide;
 });
 
 ipcMain.handle('delete-review', async (_event, id: string) => {
+  if (!/^\d+$/.test(id)) throw new Error('Invalid review ID');
   const filePath = path.join(getReviewsDir(), `${id}.json`);
   if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
   const index = readReviewsIndex().filter((e) => e.id !== id);
