@@ -77,6 +77,7 @@ export function HomePage({ onReviewReady }: Props) {
     setLoading(true);
     setError(null);
 
+    window.electronAPI.offReviewProgress();
     window.electronAPI.onReviewProgress((chunk, isThinking) => {
       if (isThinking) {
         setIsThinkingPhase(true);
