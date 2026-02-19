@@ -295,7 +295,7 @@ export function HomePage({ onReviewReady }: Props) {
               <CardContent className="p-0">
                 <ul className="divide-y">
                   {history.map((entry) => {
-                    const risk = riskConfig[entry.riskLevel];
+                    const risk = riskConfig[entry.riskLevel] ?? riskConfig.medium;
                     return (
                       <li key={entry.id}>
                         <button
